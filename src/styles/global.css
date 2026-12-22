@@ -153,6 +153,7 @@ button, input, textarea { font: inherit; }
 .equipment-tab[aria-selected="true"] { background: var(--accent); color: #fff; }
 .equipment-tab[aria-selected="true"] span,.equipment-tab[aria-selected="true"] small { color: var(--accent-light); }
 .equipment-tab:focus-visible { position: relative; z-index: 1; outline: 3px solid var(--accent-light); outline-offset: -3px; }
+.equipment-tab-system { grid-column: 1 / -1; min-height: 64px; }
 .equipment-panels { margin-top: 20px; }
 .equipment-panel { padding: clamp(24px,4vw,44px); border: 1px solid #cdd9dd; background: #fff; }
 .equipment-panel[hidden] { display: none; }

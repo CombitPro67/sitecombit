@@ -131,6 +131,7 @@ content:
                   - { name: alt, label: Описание изображения, type: string, required: true }
                   - { name: featured, label: Показывать первой в серии, type: boolean, default: false }
                   - { name: title, label: Название, type: string, required: true }
+                  - { name: manufacturer, label: Производитель, type: string }
                   - { name: description, label: Описание, component: rich_text }
                   - name: technicalSpecifications
                     label: Подробные технические характеристики

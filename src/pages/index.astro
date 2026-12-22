@@ -123,7 +123,7 @@ const orderedModels = <T extends { featured?: boolean }>(models: T[] = []) => [.
             {(site.equipment.groups ?? []).map((group, index) => (
               <button
                 id={`equipment-tab-${group.id}`}
-                class="equipment-tab"
+                class:list={['equipment-tab', { 'equipment-tab-system': group.id === 'metran-gsur-10' }]}
                 type="button"
                 role="tab"
                 aria-selected={index === 0 ? 'true' : 'false'}
@@ -331,6 +331,18 @@ const orderedModels = <T extends { featured?: boolean }>(models: T[] = []) => [.
           if (targetTab) activateEquipmentTab(targetTab);
         });
       });
+
+      const activateEquipmentFromHash = () => {
+        const target = document.getElementById(window.location.hash.slice(1));
+        const panel = equipmentPanels.find((item) => item === target || (target && item.contains(target)));
+        const tab = equipmentTabs.find((item) => item.dataset.equipmentTab === panel?.dataset.equipmentPanel);
+        if (panel?.hidden && tab && target) {
+          activateEquipmentTab(tab);
+          requestAnimationFrame(() => target.scrollIntoView());
+        }
+      };
+      window.addEventListener('hashchange', activateEquipmentFromHash);
+      activateEquipmentFromHash();
 
       const form = document.querySelector<HTMLFormElement>('#contact-form');
 
