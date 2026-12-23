@@ -307,7 +307,12 @@ const orderedModels = <T extends { featured?: boolean }>(models: T[] = []) => [.
       };
 
       equipmentTabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activateEquipmentTab(tab));
+        const selectTab = (nextTab: HTMLButtonElement) => {
+          activateEquipmentTab(nextTab);
+          history.replaceState(history.state, '', `#equipment-panel-${nextTab.dataset.equipmentTab}`);
+        };
+
+        tab.addEventListener('click', () => selectTab(tab));
         tab.addEventListener('keydown', (event) => {
           if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
 
@@ -319,7 +324,7 @@ const orderedModels = <T extends { featured?: boolean }>(models: T[] = []) => [.
           if (event.key === 'End') nextIndex = equipmentTabs.length - 1;
 
           const nextTab = equipmentTabs[nextIndex];
-          activateEquipmentTab(nextTab);
+          selectTab(nextTab);
           nextTab.focus();
         });
       });
