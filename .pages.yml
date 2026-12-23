@@ -153,6 +153,48 @@ content:
                       - { name: label, label: Название, type: string, required: true }
                       - { name: href, label: Путь к файлу, type: string, required: true }
                       - { name: format, label: Формат, type: string, required: true }
+          - name: accountingSystem
+            label: Система автоматизированного учета
+            type: object
+            fields:
+              - { name: id, label: Технический идентификатор, type: string, required: true }
+              - { name: sectionTitle, label: Заголовок раздела, type: string, required: true }
+              - { name: title, label: Название системы, type: string, required: true }
+              - { name: summary, label: Назначение, component: rich_text }
+              - { name: image, label: Изображение интерфейса, type: image, required: true }
+              - { name: alt, label: Описание изображения, type: string, required: true }
+              - { name: software, label: Программное обеспечение, component: rich_text }
+              - { name: parameters, label: Измеряемые параметры, type: string, list: true }
+              - name: architectures
+                label: Варианты архитектуры
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Название варианта, type: string, required: true }
+                  - name: levels
+                    label: Уровни системы
+                    type: object
+                    list: true
+                    fields:
+                      - { name: title, label: Название уровня, type: string, required: true }
+                      - { name: description, label: Описание уровня, type: text, required: true }
+              - name: technicalSpecifications
+                label: Методы измерения и нормативные документы
+                type: object
+                list: true
+                fields:
+                  - { name: parameter, label: Параметр, type: string, required: true }
+                  - { name: value, label: Значение, type: text, required: true }
+              - { name: components, label: Компоненты системы, component: rich_text }
+              - { name: dealer, label: Информация о дилерстве, type: string, required: true }
+              - name: files
+                label: Документы
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: Название, type: string, required: true }
+                  - { name: href, label: Путь к файлу, type: string, required: true }
+                  - { name: format, label: Формат, type: string, required: true }
           - { name: additionalTitle, label: Заголовок дополнительных решений, type: string, required: true }
           - { name: additionalLead, label: Вводный текст дополнительных решений, component: rich_text }
           - name: additionalSolutions

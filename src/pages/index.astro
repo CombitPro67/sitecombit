@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import RichText from '../components/RichText.astro';
 import Seo from '../components/Seo.astro';
+import AccountingSystem from '../components/AccountingSystem.astro';
 import site from '../content/site';
 import '../styles/global.css';
 
@@ -123,7 +124,7 @@ const orderedModels = <T extends { featured?: boolean }>(models: T[] = []) => [.
             {(site.equipment.groups ?? []).map((group, index) => (
               <button
                 id={`equipment-tab-${group.id}`}
-                class:list={['equipment-tab', { 'equipment-tab-system': group.id === 'metran-gsur-10' }]}
+                class="equipment-tab"
                 type="button"
                 role="tab"
                 aria-selected={index === 0 ? 'true' : 'false'}
@@ -185,6 +186,8 @@ const orderedModels = <T extends { featured?: boolean }>(models: T[] = []) => [.
               </section>
             ))}
           </div>
+
+          <AccountingSystem />
 
           <section class="additional-solutions" id="additional-solutions" aria-labelledby="additional-solutions-title">
             <div class="additional-solutions-header">

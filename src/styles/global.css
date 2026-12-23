@@ -63,7 +63,7 @@ button, input, textarea { font: inherit; }
 .nav-dropdown-trigger { width: 100%; }
 .nav-dropdown-trigger svg { width: 15px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s ease; }
 .nav-dropdown:hover .nav-dropdown-trigger svg,.nav-dropdown:focus-within .nav-dropdown-trigger svg { transform: rotate(180deg); }
-.equipment-menu { position: absolute; z-index: 5; top: 100%; left: 50%; display: none; width: min(760px,calc(100vw - 40px)); border: 1px solid #315064; background: #fff; box-shadow: var(--shadow); color: var(--ink); text-align: left; transform: translateX(-50%); }
+.equipment-menu { position: absolute; z-index: 5; top: 100%; left: 50%; display: none; width: min(760px,calc(100vw - 40px)); max-height: calc(100dvh - 126px); overflow-y: auto; border: 1px solid #315064; background: #fff; box-shadow: var(--shadow); color: var(--ink); text-align: left; transform: translateX(-50%); }
 .nav-dropdown:hover .equipment-menu,.nav-dropdown:focus-within .equipment-menu { display: grid; }
 .equipment-menu-heading { display: block; padding: 17px 20px; border-bottom: 1px solid var(--line); color: var(--accent-dark); font-size: 15px; font-weight: 800; }
 .equipment-menu-catalog { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -80,6 +80,8 @@ button, input, textarea { font: inherit; }
 .equipment-menu-additional svg { width: 18px; flex: 0 0 auto; stroke: currentColor; stroke-width: 1.8; }
 .equipment-menu-additional>div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0 20px 17px; }
 .equipment-menu-additional>div a { color: var(--ink-soft); font-size: 12px; font-weight: 650; }
+.equipment-menu-system>div { grid-template-columns: 1fr; }
+.equipment-menu-system>div a { font-size: 13px; }
 .equipment-menu a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .mobile-menu { display: none; margin-left: auto; }
 
@@ -154,7 +156,6 @@ button, input, textarea { font: inherit; }
 .equipment-tab[aria-selected="true"] { background: var(--accent); color: #fff; }
 .equipment-tab[aria-selected="true"] span,.equipment-tab[aria-selected="true"] small { color: var(--accent-light); }
 .equipment-tab:focus-visible { position: relative; z-index: 1; outline: 3px solid var(--accent-light); outline-offset: -3px; }
-.equipment-tab-system { flex-basis: 100%; min-height: 64px; }
 .equipment-panels { margin-top: 20px; }
 .equipment-panel { padding: clamp(24px,4vw,44px); border: 1px solid #cdd9dd; background: #fff; }
 .equipment-panel[hidden] { display: none; }
@@ -317,10 +318,10 @@ button, input, textarea { font: inherit; }
   html { scroll-padding-top: 88px; }
   .header-actions,.header-navigation { display: none; }
   .mobile-menu { position: relative; display: block; }
-  .mobile-menu summary { display: grid; width: 42px; height: 42px; cursor: pointer; list-style: none; place-content: center; gap: 5px; }
-  .mobile-menu summary::-webkit-details-marker { display: none; }
-  .mobile-menu summary span { width: 24px; height: 2px; background: #fff; }
-  .mobile-menu nav { position: absolute; top: 58px; right: 0; display: grid; width: min(320px,calc(100vw - 40px)); padding: 18px; background: #fff; box-shadow: var(--shadow); color: var(--ink); }
+  .mobile-menu>summary { display: grid; width: 42px; height: 42px; cursor: pointer; list-style: none; place-content: center; gap: 5px; }
+  .mobile-menu>summary::-webkit-details-marker { display: none; }
+  .mobile-menu>summary span { width: 24px; height: 2px; background: #fff; }
+  .mobile-menu nav { position: absolute; top: 58px; right: 0; display: grid; width: min(320px,calc(100vw - 40px)); max-height: calc(100dvh - 84px); overflow-y: auto; padding: 18px; background: #fff; box-shadow: var(--shadow); color: var(--ink); }
   .mobile-menu nav a { padding: 12px; border-bottom: 1px solid var(--line); font-weight: 650; }
   .mobile-equipment-menu { border-bottom: 1px solid var(--line); }
   .mobile-equipment-menu summary { padding: 12px; color: var(--accent-dark); font-weight: 750; cursor: pointer; }
@@ -377,7 +378,6 @@ button, input, textarea { font: inherit; }
   .equipment-summary { font-size: 16px; }
   .equipment-summary-copy { padding-left: 14px; }
   .equipment-tab { flex-basis: 140px; min-height: 64px; padding: 14px; }
-  .equipment-tab-system { flex-basis: 100%; }
   .equipment-panel { padding: 20px; }
   .equipment-models { grid-template-columns: 1fr; }
   .equipment-models.is-single .equipment-model,.equipment-model { display: flex; flex-direction: column; }

@@ -6,6 +6,7 @@ const { title, description } = Astro.props;
 const home = Astro.site?.href;
 const canonical = home;
 const models = site.equipment.groups.flatMap((group) => group.models.map((model) => ({ model, group })));
+const accountingSystem = site.equipment.accountingSystem;
 const catalog = {
   '@type': 'ItemList',
   ...(home ? { '@id': `${home}#equipment-catalog`, url: `${home}#equipment` } : {}),
@@ -37,6 +38,14 @@ const graph = [
     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: 'ru-RU', isPartOf: { '@id': `${home}#website` }, about: { '@id': `${home}#organization` }, mainEntity: { '@id': `${home}#equipment-catalog` } },
   ] : []),
   catalog,
+  {
+    '@type': 'Product',
+    name: accountingSystem.title,
+    category: accountingSystem.sectionTitle,
+    description: accountingSystem.summary.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
+    ...(home ? { url: `${home}#equipment-model-${accountingSystem.id}`, image: new URL(accountingSystem.image.replace(/^\//, ''), home).href } : {}),
+    additionalProperty: accountingSystem.technicalSpecifications.map((spec) => ({ '@type': 'PropertyValue', name: spec.parameter, value: spec.value })),
+  },
   ...site.services.items.filter((service) => service.description.replace(/<[^>]*>/g, '').trim()).map((service) => ({
     '@type': 'Service', name: service.title,
     description: service.description.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),

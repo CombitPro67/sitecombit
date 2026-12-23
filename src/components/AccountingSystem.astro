@@ -1,0 +1,124 @@
+---
+import RichText from './RichText.astro';
+import site from '../content/site';
+
+const system = site.equipment.accountingSystem;
+---
+
+<section class="accounting-section" id={`equipment-panel-${system.id}`} aria-labelledby="accounting-title">
+  <h3 class="section-subtitle" id="accounting-title">{system.sectionTitle}</h3>
+  <article class="accounting-system" id={`equipment-model-${system.id}`}>
+    <div class="accounting-overview">
+      <div class="accounting-intro">
+        <h4>{system.title}</h4>
+        <RichText class="accounting-lead" content={system.summary} />
+        <h5>Измеряемые параметры</h5>
+        <ul class="accounting-parameters">
+          {system.parameters.map((parameter) => <li>{parameter}</li>)}
+        </ul>
+      </div>
+      <figure class="accounting-interface">
+        <img src={system.image} alt={system.alt} loading="lazy" />
+        <figcaption>
+          <strong>Программное обеспечение «ГСУР МП»</strong>
+          <RichText content={system.software} />
+        </figcaption>
+      </figure>
+    </div>
+
+    <section class="accounting-architecture" aria-labelledby="architecture-title">
+      <h5 id="architecture-title">Архитектура системы</h5>
+      <p>Вариант исполнения определяется проектными решениями.</p>
+      <div class="architecture-grid">
+        {system.architectures.map((architecture) => (
+          <div class="architecture-card">
+            <h6>{architecture.title}</h6>
+            <ol class="architecture-levels">
+              {architecture.levels.map((level) => (
+                <li>
+                  <strong>{level.title}</strong>
+                  <span>{level.description}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="accounting-details">
+      <section class="accounting-standards" aria-label="Методы измерения и нормативные документы">
+        <dl>
+          {system.technicalSpecifications.map((item) => (
+            <div><dt>{item.parameter}</dt><dd>{item.value}</dd></div>
+          ))}
+        </dl>
+      </section>
+      <section aria-label="Компоненты системы">
+        <h5>Компоненты системы</h5>
+        <RichText content={system.components} />
+      </section>
+    </div>
+
+    <footer class="accounting-footer">
+      <strong>{system.dealer}</strong>
+      <div class="accounting-actions">
+        <a class="button" href="#contacts">Обсудить проект</a>
+        <div class="equipment-files">
+          {system.files.map((file) => (
+            <a href={file.href} download>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14" /></svg>
+              <span>{file.label}</span>
+              <small>{file.format}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
+  </article>
+</section>
+
+<style>
+  .accounting-section { margin-top: 72px; padding-top: 72px; border-top: 1px solid #cdd9dd; }
+  .accounting-section > h3 { margin-bottom: 28px; }
+  .accounting-system { display: grid; gap: 36px; padding: clamp(24px, 4vw, 44px); border: 1px solid #cdd9dd; background: #fff; }
+  .accounting-overview { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+  .accounting-intro h4 { margin: 0 0 16px; font-size: clamp(30px, 3.5vw, 46px); line-height: 1.1; letter-spacing: -.035em; }
+  .accounting-system h5 { margin: 0 0 12px; color: var(--accent-dark); font-size: 19px; line-height: 1.3; }
+  .accounting-intro h5 { margin-top: 28px; }
+  .accounting-intro :global(.accounting-lead) { color: var(--ink-soft); font-size: 17px; }
+  .accounting-parameters { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .accounting-parameters li { position: relative; padding-left: 18px; }
+  .accounting-parameters li::before { position: absolute; top: .65em; left: 0; width: 7px; height: 7px; background: var(--accent); content: ''; }
+  .accounting-interface { margin: 0; padding: 20px; border: 1px solid var(--line); background: #f4f7f8; }
+  .accounting-interface img { width: 100%; height: auto; }
+  .accounting-interface figcaption { margin-top: 16px; color: var(--accent-dark); }
+  .accounting-interface :global(.rich-text-content) { margin-top: 8px; color: var(--ink-soft); font-size: 14px; }
+  .accounting-architecture { padding-top: 30px; border-top: 1px solid var(--line); }
+  .accounting-architecture > p { margin: 0 0 20px; color: var(--ink-soft); }
+  .architecture-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .architecture-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: #f4f7f8; }
+  .architecture-card h6 { margin: 0; padding: 15px 20px; background: var(--accent); color: #fff; font-size: 16px; }
+  .architecture-levels { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 20px; padding: 20px; margin: 0; list-style: none; }
+  .architecture-levels li { position: relative; display: grid; flex: 1; align-content: center; gap: 4px; padding: 14px 16px; border: 1px solid #cdd9dd; background: #fff; font-size: 14px; }
+  .architecture-levels li:not(:last-child)::after { position: absolute; top: 100%; left: 50%; width: 1px; height: 20px; background: #9ab0bd; content: ''; }
+  .architecture-levels li strong { color: var(--accent-dark); }
+  .architecture-levels li span { color: var(--ink-soft); }
+  .accounting-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .accounting-standards dl { display: grid; gap: 16px; margin: 0; }
+  .accounting-standards dt { color: var(--accent-dark); font-weight: 750; }
+  .accounting-standards dd { margin: 4px 0 0; color: var(--ink-soft); font-size: 14px; }
+  .accounting-details :global(.rich-text-content) { color: var(--ink-soft); font-size: 14px; }
+  .accounting-footer { display: grid; gap: 18px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .accounting-footer > strong { color: var(--accent-dark); }
+  .accounting-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+  .accounting-actions .equipment-files { margin: 0; }
+  @media (max-width: 760px) {
+    .accounting-section { margin-top: 52px; padding-top: 52px; }
+    .accounting-system { gap: 28px; padding: 20px; }
+    .accounting-overview, .architecture-grid, .accounting-details { grid-template-columns: minmax(0, 1fr); }
+    .accounting-interface { padding: 12px; }
+    .architecture-levels { padding: 14px; }
+    .accounting-actions { display: grid; }
+  }
+</style>
